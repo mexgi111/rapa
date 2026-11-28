@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Инфографика 9Б класса — Наша планета на грани перемен</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#000;color:#f3efe6;font-family:Manrope,system-ui,sans-serif}
+canvas{position:fixed;inset:0}.ui{position:fixed;inset:0;pointer-events:none}
+.p{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:6vw;top:9vh}.hd small{letter-spacing:.45em;font-size:12px;opacity:.75}
+.hd h2{font:300 clamp(34px,5.4vw,88px)/1 'Cormorant Garamond',Georgia,serif;margin:12px 0 0;max-width:11em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.tx{position:absolute;left:6vw;bottom:8vh;max-width:min(500px,42vw);font-size:14px;line-height:1.7;padding:16px 20px;background:rgba(6,10,14,.42);backdrop-filter:blur(10px);border-left:2px solid rgba(255,255,255,.5)}
+.card{position:absolute;right:5vw;bottom:8vh;width:min(350px,32vw);padding:20px 22px;background:rgba(8,8,10,.58);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);font-size:13px}
+.card h4{margin:0 0 14px;font:500 11px Manrope;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.b{display:grid;grid-template-columns:1fr 46px;gap:4px 8px;margin-bottom:12px}.b span{grid-column:1/3}.b i{height:4px;background:#8fd6ff;transform:scaleX(0);transform-origin:left;width:var(--w);transition:transform 1.6s cubic-bezier(.2,.8,.2,1);align-self:center}.on .b i{transform:scaleX(1)}.b em{font:300 22px 'Cormorant Garamond';font-style:normal;text-align:right;grid-row:2;grid-column:2;margin-top:-10px}
+.ch{margin-bottom:20px}.ch span{display:block;padding:7px 10px;background:rgba(255,255,255,.08)}.ch span+span{margin-top:15px;position:relative}.ch span+span:before{content:"↓";position:absolute;top:-15px;left:10px;font-size:11px;opacity:.6}
+.chips span{display:inline-block;margin:0 6px 7px 0;padding:6px 11px;border:1px solid rgba(255,255,255,.35);border-radius:30px}
+#intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:auto;background:radial-gradient(ellipse at center,rgba(0,0,0,.1),rgba(0,0,0,.6))}
+#intro small{letter-spacing:.6em;font-size:12px}#intro h1{font:300 clamp(40px,7.5vw,120px)/.95 'Cormorant Garamond',Georgia,serif;margin:20px 6vw;max-width:11em}
+#intro p{max-width:560px;opacity:.8;line-height:1.7;font-size:15px;padding:0 20px}
+#go{margin-top:28px;padding:14px 38px;background:none;color:#fff;border:1px solid #fff;letter-spacing:.35em;font:400 12px Manrope;cursor:pointer;transition:.4s}#go:hover{background:#fff;color:#000}
+#hint{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);font-size:11px;letter-spacing:.25em;opacity:.55;white-space:nowrap}
+#bar{position:absolute;left:0;top:0;height:2px;background:#fff;width:0}
+#fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12vh;text-align:center}
+#fin h2{font:300 clamp(34px,6vw,96px)/1 'Cormorant Garamond',Georgia,serif;margin:0 6vw;color:#0d2a38;text-shadow:0 0 40px rgba(255,255,255,.7)}#fin p{color:#0d2a38;font-size:16px;margin-top:18px;text-shadow:0 0 20px #fff}
+#mute{position:fixed;right:24px;top:20px;pointer-events:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;font:11px Manrope;letter-spacing:.2em;padding:8px 12px;cursor:pointer}
+
+@property --v{syntax:'<number>';inherits:false;initial-value:0}
+.k{position:absolute;right:5vw;top:84px;width:min(330px,28vw);padding:16px 20px;background:rgba(8,8,10,.5);backdrop-filter:blur(12px);border-top:2px solid #ffb070;font-size:13px}
+.k h4{margin:0 0 10px;font:500 11px Manrope;letter-spacing:.2em;text-transform:uppercase;color:#ffb070}
+.k ul{margin:0;padding:0;list-style:none}.k li{padding:6px 0 6px 16px;position:relative;opacity:0;transform:translateX(18px);transition:.7s}.k li:before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;background:#ffb070;border-radius:50%}
+.on .k li{opacity:1;transform:none}.on .k li:nth-child(2){transition-delay:.2s}.on .k li:nth-child(3){transition-delay:.4s}.on .k li:nth-child(4){transition-delay:.6s}
+.rw{display:flex;gap:16px;align-items:center;margin-bottom:16px}.rw b{font:300 34px 'Cormorant Garamond',serif}.rw div{font-size:12px;opacity:.85;line-height:1.4}
+.ring{--v:0;width:84px;height:84px;flex:none;border-radius:50%;background:conic-gradient(#8fd6ff calc(var(--v)*1%),rgba(255,255,255,.15) 0);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%);mask:radial-gradient(circle,transparent 52%,#000 54%);transition:--v 2.2s cubic-bezier(.2,.8,.2,1)}.on .ring{--v:var(--t)}
+.ch span{transform:translateX(-14px);opacity:0;transition:.6s}.on .ch span{transform:none;opacity:1}.on .ch span:nth-child(2){transition-delay:.25s}.on .ch span:nth-child(3){transition-delay:.5s}.on .ch span:nth-child(4){transition-delay:.75s}
+.ch span+span:before{animation:fl 1.4s infinite}@keyframes fl{50%{transform:translateY(3px);opacity:1}}
+</style></head><body>
+<div class="ui" id="ui"><div id="bar"></div><div id="panels"></div>
+<div id="intro"><small>ИНФОГРАФИКА 9Б КЛАССА</small><h1>Наша планета на грани перемен</h1><p>Экологический кризис, ответственность человечества и будущее окружающего мира.</p><button id="go">ВОЙТИ</button></div>
+<div id="hint">КОЛЕСО МЫШИ ОТ СЕБЯ — ВПЕРЁД · НА СЕБЯ — НАЗАД</div></div>
+<button id="mute">ЗВУК: ВКЛ</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+const INVERT=false; // true — направление колеса меняется на обратное
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,R=(a,b)=>a+rnd()*(b-a),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const files=['earth','ocean','forest','wildlife','city','solutions','future'];
+const D=[
+{t:'Планета, которую мы получили',x:'Перед нами Земля. Уникальный мир, в котором всё взаимосвязано. Океаны регулируют климат, леса поддерживают жизнь множества организмов, а атмосфера защищает планету. Но природное равновесие не является чем-то неизменным: деятельность человека всё сильнее влияет на окружающую среду. Мы привыкли воспринимать природу как нечто бесконечное, но её ресурсы ограничены, а последствия наших действий могут сохраняться десятилетиями.',c:{h:'Планета в цифрах',bars:[['Океаны — доля поверхности Земли',71],['Суша — доля поверхности Земли',29],['Азот в составе воздуха',78],['Кислород в составе воздуха',21]]}},
+{t:'Океан под угрозой',x:'Океан — огромная экосистема, от которой зависит жизнь на Земле. Но пластик, загрязнение воды и потепление угрожают морским обитателям. Коралловые рифы особенно уязвимы. Сокращая отходы и защищая морскую природу, мы помогаем сохранить океан.',c:{h:'Причины и следствия',chains:[['Пластиковые отходы','Микрочастицы в воде','Нарушение пищевых цепей'],['Потепление воды','Обесцвечивание кораллов','Потеря дома для морских видов']]}},
+{t:'Исчезающие леса',x:'Леса влияют на климат и круговорот воды, служат домом для множества видов. Вырубка и пожары разрушают экосистемы, а животные теряют места обитания. Сохраняя леса и восстанавливая повреждённые территории, мы защищаем природное равновесие.',c:{h:'Причины и следствия',chains:[['Вырубка','Потеря мест обитания','Сокращение числа видов'],['Пожары','Выброс углерода','Изменение климата']]}},
+{t:'Утрата биоразнообразия',x:'Каждый вид важен для природы. Животные поддерживают пищевые цепи и равновесие экосистем. Но загрязнение, изменение климата и потеря мест обитания угрожают многим видам. Защищая животных, мы сохраняем биоразнообразие и устойчивость планеты.',c:{h:'Связи в экосистеме',chains:[['Загрязнение и изменение климата','Ослабление популяций','Разрыв пищевых цепей'],['Потеря мест обитания','Снижение устойчивости экосистемы']]}},
+{t:'Атмосфера и город',x:'Города развивают цивилизацию, но влияют на природу. Транспорт и предприятия загрязняют воздух, а строительство сокращает зелёные территории. Общественный транспорт, озеленение, переработка и чистая энергия помогают сделать города экологичнее.',c:{h:'Причины и следствия',chains:[['Транспорт и промышленность','Загрязнение воздуха','Парниковый эффект'],['Рост застройки','Сокращение зелёных территорий']]}},
+{t:'Путь к восстановлению',x:'Экологические проблемы можно решать. Солнечная и ветровая энергия сокращают использование топлива. Переработка уменьшает отходы, восстановление лесов возвращает места обитания. Важно и наше поведение: экономить ресурсы и потреблять ответственно.',c:{h:'Конкретные решения',chips:['Солнечная энергия','Ветровая энергия','Переработка отходов','Восстановление лесов','Защита водных ресурсов','Экологичное производство','Экономия ресурсов']}},
+{t:'Будущее зависит от нас',x:'Представим будущее, где леса процветают, океаны чисты, а города дружат с природой. Оно зависит от наших решений. Защита экосистем, разумное потребление и новые технологии помогут сохранить Землю. Будущее не предопределено. Сохранение планеты начинается с нас.',c:null}];
+const num=['01','02','03','04','05','06','07'];
+const K=[{h:'Что важно помнить',i:['Океаны регулируют климат','Леса поддерживают жизнь множества организмов','Атмосфера защищает планету','Ресурсы Земли ограничены']},
+{h:'Как это решать',i:['Сокращать одноразовый пластик','Сортировать и перерабатывать отходы','Очищать берега и водоёмы','Создавать охраняемые морские зоны']},
+{h:'Как это решать',i:['Сохранять нетронутые леса','Высаживать деревья на вырубках','Бороться с незаконной вырубкой','Предотвращать лесные пожары']},
+{h:'Как это решать',i:['Охранять природные территории','Сохранять коридоры для миграции животных','Сокращать загрязнение среды','Беречь места обитания видов']},
+{h:'Как это решать',i:['Электротранспорт и общественный транспорт','Очистные фильтры на предприятиях','Озеленение улиц и дворов','Чистая энергия вместо угля']},
+{h:'Как это работает',i:['Солнечные панели превращают свет в электричество','Ветряные турбины используют энергию ветра','Переработка возвращает материалы в оборот','Новые деревья восстанавливают места обитания']},
+{h:'Что может каждый',i:['Экономить воду и энергию','Сортировать отходы','Выбирать общественный транспорт','Потреблять осознанно']}];
+const kc=i=>`<div class="k"><h4>${K[i].h}</h4><ul>${K[i].i.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+D[4].c={h:'Путь выхлопа и его последствия',chains:[['Выхлопная труба автомобиля','Газы поднимаются и скапливаются над городом','Парниковые газы удерживают тепло','Потепление и ухудшение качества воздуха'],['Рост застройки','Сокращение зелёных территорий']]};
+const P=document.getElementById('panels');
+D.forEach((d,i)=>{let c='';if(d.c){c=`<div class="card"><h4>${d.c.h}</h4>`;if(i==0)c+='<div class="rw"><div class="ring" style="--t:71"></div><div><b>71%</b><br>поверхности Земли занимают океаны</div></div>';if(d.c.bars)c+=d.c.bars.map(b=>`<div class="b"><span>${b[0]}</span><i style="--w:${b[1]}%"></i><em>${b[1]}%</em></div>`).join('');if(d.c.chains)c+=d.c.chains.map(q=>`<div class="ch">${q.map(s=>`<span>${s}</span>`).join('')}</div>`).join('');if(d.c.chips)c+=`<div class="chips">${d.c.chips.map(s=>`<span>${s}</span>`).join('')}</div>`;c+='</div>'}
+ const fin=i==6?`<div id="fin"><h2>БУДУЩЕЕ ПЛАНЕТЫ — В НАШИХ РУКАХ.</h2><p>Сохранение окружающего мира — ответственность каждого поколения.</p></div>`:'';
+ P.insertAdjacentHTML('beforeend',`<div class="p" id="p${i}">${i<6?`<div class="hd"><small>ГЛАВА ${num[i]}</small><h2>${d.t}</h2></div>`:''}${fin}<div class="tx">${d.x}</div>${c}${kc(i)}</div>`)});
+// ---------- сцена
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,700);
+scene.fog=new THREE.FogExp2(0x000000,0);scene.background=new THREE.Color(0);
+const hemi=new THREE.HemisphereLight(0xffffff,0x1a1410,.5),sun=new THREE.DirectionalLight(0xffffff,1.5);scene.add(hemi,sun,sun.target);
+const mc={};const M=(c,o)=>o?new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,flatShading:true},o)):(mc[c]||(mc[c]=new THREE.MeshStandardMaterial({color:c,roughness:.85,flatShading:true})));
+const add=(g,geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m};
+let CUR=0;const T={l:[],push(fn){(this.l[CUR]=this.l[CUR]||[]).push(fn)}},G=[];
+for(let i=0;i<7;i++){const g=new THREE.Group();g.position.z=-90*i;scene.add(g);G.push(g)}
+function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),c);return new THREE.CanvasTexture(c)}
+const dot=cv(64,64,x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+// рельеф: ограничен по глубине, у каждой главы свой уровень — нет мерцания и наложений
+const tc=new THREE.Color();
+function terrain(g,y0,cf,amp,flat,river){const geo=new THREE.PlaneGeometry(150,88,75,44);geo.rotateX(-Math.PI/2);geo.translate(0,0,-12);
+ const H=(x,z)=>{const e=cl((Math.abs(x)-flat)/14),n=Math.sin(x*.09+1)*Math.cos(z*.07)+.5*Math.sin(x*.21+z*.13)+.3*Math.sin(z*.31+x*.17);return n*amp*e*e*(3-2*e)-(river?2.6*(1-cl((Math.abs(x)-8)/5)):0)};
+ const p=geo.attributes.position,col=new Float32Array(p.count*3);
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=H(x,z);p.setY(i,h);cf(tc,x,z,h);tc.offsetHSL(0,0,R(-.025,.025));col.set([tc.r,tc.g,tc.b],i*3)}
+ geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeVertexNormals();
+ const m=add(g,geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1}),0,y0,0);return H}
+function tree(g,x,z,s,c,H){const t=new THREE.Group();add(t,new THREE.CylinderGeometry(.2*s,.3*s,2*s,6),M(0x3a2a1c),0,s,0);for(let k=0;k<4;k++)add(t,new THREE.ConeGeometry((2.2-k*.45)*s,2.6*s,7),M(c),0,(2.4+k*1.3)*s,0);t.position.set(x,H(x,z),z);t.rotation.y=R(0,6);g.add(t)}
+function turbine(g,x,z,s,H){const t=new THREE.Group();add(t,new THREE.CylinderGeometry(.18*s,.38*s,13*s,8),M(0xe8e4dc,{roughness:.4}),0,6.5*s,0);add(t,new THREE.BoxGeometry(.7*s,.7*s,1.6*s),M(0xd6d2ca),0,13*s,0);const r=new THREE.Group();r.position.set(0,13*s,1);for(let k=0;k<3;k++){const b=add(r,new THREE.BoxGeometry(.28*s,5.5*s,.08*s),M(0xf4f0e8),0,0,0);b.geometry.translate(0,2.75*s,0);b.rotation.z=k*2.094}t.add(r);t.position.set(x,H(x,z),z);t.rotation.y=R(-.3,.3);g.add(t);const sp=R(.8,1.4);T.push((t_,dt)=>{r.rotation.z-=dt*sp})}
+function birds(g,cx,cy,cz,n,rad){const bs=[];for(let i=0;i<n;i++){const b=new THREE.Group(),L=new THREE.Group(),Rr=new THREE.Group();const wm=M(0x1c1612,{side:2});add(L,new THREE.PlaneGeometry(1,.3),wm,.5,0,0);add(Rr,new THREE.PlaneGeometry(1,.3),wm,-.5,0,0);b.add(L,Rr);b.scale.setScalar(R(.8,1.3));g.add(b);bs.push([b,L,Rr,R(0,6.28),R(.5,1)*rad,R(.15,.3)])}
+ T.push(t=>bs.forEach(([b,L,Rr,ph,r,sp])=>{const a=t*sp+ph,f=Math.sin(t*9+ph)*.6;L.rotation.z=f;Rr.rotation.z=-f;b.position.set(cx+Math.cos(a)*r,cy+Math.sin(t+ph)*1.5,cz+Math.sin(a)*r);b.rotation.y=Math.atan2(Math.sin(a),Math.cos(a))}))}
+function smoke(g,x,y,z){const n=40,p=new Float32Array(n*3),o=[];for(let i=0;i<n;i++){o.push(R(0,22));p.set([x,y,z],i*3)}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));g.add(new THREE.Points(geo,new THREE.PointsMaterial({map:dot,size:11,color:0x6a5648,transparent:true,opacity:.5,depthWrite:false})));
+ T.push((t,dt)=>{for(let i=0;i<n;i++){o[i]+=dt*2.5;if(o[i]>24)o[i]=0;p[i*3]=x+o[i]*.5+Math.sin(i)*.8;p[i*3+1]=y+o[i];p[i*3+2]=z+Math.cos(i)*.8}geo.attributes.position.needsUpdate=true})}
+function deer(g,x,z,r,H){const d=new THREE.Group(),c=M(0x8a5a30);add(d,new THREE.BoxGeometry(1.8,.85,.6),c,0,1.5,0);const n=add(d,new THREE.BoxGeometry(.28,.9,.28),c,.85,2.1,0);n.rotation.z=-.4;const h=new THREE.Group();h.position.set(1.15,2.5,0);add(h,new THREE.BoxGeometry(.6,.3,.3),c,.2,0,0);for(const s of[-1,1]){const a=add(h,new THREE.CylinderGeometry(.03,.05,.9,4),M(0xcdbd9a),0,.5,s*.12);a.rotation.x=s*.4;add(h,new THREE.CylinderGeometry(.02,.03,.5,4),M(0xcdbd9a),.1,.8,s*.3)}d.add(h);
+ for(const [lx,lz] of[[.7,.2],[.7,-.2],[-.7,.2],[-.7,-.2]])add(d,new THREE.BoxGeometry(.14,1.1,.14),M(0x5e3f22),lx,.55,lz);d.position.set(x,H(x,z),z);d.rotation.y=r;g.add(d);const ph=R(0,6);T.push(t=>{h.rotation.z=Math.sin(t*.8+ph)*.35-.1})}
+const C=(a)=>new THREE.Color(a);
+const rays=(g,n,x0,x1,z0,z1,y,col,h)=>{for(let i=0;i<n;i++){const r=add(g,new THREE.CylinderGeometry(.4,3,h,12,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.03,side:2,blending:THREE.AdditiveBlending,depthWrite:false}),R(x0,x1),y,R(z0,z1));r.rotation.z=R(-.25,.25)}};
+// ---- общие помощники
+const lab=(g,txt,x,y,z,s=1)=>{const w=txt.length*17+44,sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cv(w,56,c=>{c.fillStyle='rgba(8,8,10,.62)';c.fillRect(0,0,w,56);c.fillStyle='#ffb070';c.fillRect(0,0,4,56);c.fillStyle='#fff';c.font='500 25px Manrope,Arial,sans-serif';c.textBaseline='middle';c.fillText(txt,20,29)}),transparent:true,depthWrite:false,fog:false}));sp.scale.set(w/56*2.6*s,2.6*s,1);sp.position.set(x,y,z);g.add(sp);return sp};
+function motes(g,n,b,col,size,vy,vx,op){const p=new Float32Array(n*3),[x0,x1,y0,y1,z0,z1]=b;for(let i=0;i<n;i++)p.set([R(x0,x1),R(y0,y1),R(z0,z1)],i*3);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));g.add(new THREE.Points(geo,new THREE.PointsMaterial({map:dot,size,color:col,transparent:true,opacity:op||.7,depthWrite:false})));
+ T.push((t,dt)=>{for(let i=0;i<n;i++){const j=i*3;p[j]+=vx*dt+Math.sin(t+i)*.004;p[j+1]+=vy*dt;if(p[j+1]>y1)p[j+1]=y0;if(p[j+1]<y0)p[j+1]=y1;if(p[j]>x1)p[j]=x0}geo.attributes.position.needsUpdate=true})}
+function clouds(g,n,y,col,op,sz){const cs=[];for(let i=0;i<n;i++){const c=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:col,transparent:true,opacity:op,depthWrite:false}));const s=sz*R(.8,1.6);c.scale.set(s*1.8,s*.6,1);c.position.set(R(-70,70),y+R(-4,6),R(-55,0));g.add(c);cs.push(c)}T.push((t,dt)=>cs.forEach(c=>{c.position.x+=dt*.8;if(c.position.x>75)c.position.x=-75}))}
+function oak(g,x,z,s,c,H){const t=new THREE.Group();add(t,new THREE.CylinderGeometry(.25*s,.4*s,3*s,7),M(0x3a2a1a),0,1.5*s,0);for(let k=0;k<4;k++){const f=add(t,new THREE.IcosahedronGeometry((1.5+R(0,.8))*s,1),M(c),R(-1.2,1.2)*s,(3.5+R(0,1.6))*s,R(-1.2,1.2)*s);f.scale.y=.85}t.position.set(x,H(x,z),z);t.rotation.y=R(0,6);g.add(t)}
+function giraffe(g,x,z,r,H){const d=new THREE.Group(),c=M(0xd49a3a),sp=M(0x6a3e14);add(d,new THREE.BoxGeometry(2,1,.8),c,0,3.2,0);const n=add(d,new THREE.BoxGeometry(.4,3.4,.4),c,.9,4.9,0);n.rotation.z=-.25;const h=new THREE.Group();h.position.set(1.4,6.5,0);add(h,new THREE.BoxGeometry(.8,.4,.4),c,.3,0,0);for(const s of[-1,1])add(h,new THREE.CylinderGeometry(.05,.05,.5,4),sp,.1,.4,s*.12);d.add(h);
+ for(const [lx,lz] of[[.8,.25],[.8,-.25],[-.8,.25],[-.8,-.25]])add(d,new THREE.BoxGeometry(.2,2.8,.2),c,lx,1.4,lz);for(let i=0;i<9;i++)add(d,new THREE.BoxGeometry(.28,.28,.82),sp,R(-.8,.8),R(2.8,3.5),0);add(d,new THREE.BoxGeometry(.1,.8,.1),sp,-1,3.2,0).rotation.z=.5;
+ d.position.set(x,H(x,z),z);d.rotation.y=r;g.add(d);const ph=R(0,6);T.push(t=>{h.rotation.z=Math.sin(t*.5+ph)*.12})}
+const cgm=(r,w)=>{const x=new THREE.CylinderGeometry(r,r,w,14);x.rotateZ(Math.PI/2);return x};
+const cg={b:new THREE.BoxGeometry(1.7,.55,3.9),c:new THREE.BoxGeometry(1.45,.5,2),g:new THREE.BoxGeometry(1.47,.34,1.75),r:new THREE.BoxGeometry(1.4,.05,1.5),w:cgm(.34,.26),h:cgm(.18,.28),l:new THREE.BoxGeometry(.4,.14,.06),e:new THREE.CylinderGeometry(.06,.06,.35,8),bm:new THREE.BoxGeometry(1.72,.18,.2)};
+function car(col,ev){const c=new THREE.Group(),bm=M(col,{roughness:.3,metalness:.55,flatShading:false}),gl=M(0x0a1016,{roughness:.1,metalness:.9,flatShading:false}),wh=[];
+ add(c,cg.b,bm,0,.6,0);add(c,cg.c,bm,0,1.1,-.2);add(c,cg.g,gl,0,1.1,-.2);add(c,cg.r,bm,0,1.37,-.2);
+ for(const sx of[-1,1]){for(const z of[1.2,-1.3]){const w=add(c,cg.w,M(0x111111),sx*.85,.34,z);add(w,cg.h,M(0xb8b8b8,{metalness:.8}),sx*.02,0,0);wh.push(w)}add(c,cg.l,new THREE.MeshBasicMaterial({color:0xfff2c0}),sx*.55,.65,1.96);add(c,cg.l,new THREE.MeshBasicMaterial({color:0xff2a1a}),sx*.55,.7,-1.96)}
+ add(c,cg.bm,M(0x222222),0,.35,1.95);add(c,cg.bm,M(0x222222),0,.35,-1.95);
+ if(!ev)add(c,cg.e,M(0xbfbfbf,{metalness:.9,roughness:.3}),.55,.28,-2.05).rotation.x=Math.PI/2;else add(c,new THREE.BoxGeometry(1.6,.03,3.6),new THREE.MeshBasicMaterial({color:0x44ff99,transparent:true,opacity:.55}),0,.12,0);
+ c.userData.wh=wh;return c}
+// ---- 1 Земля
+CUR=0;(g=>{const col=cv(1024,512,x=>{x.fillStyle='#0a3560';x.fillRect(0,0,1024,512);for(let i=0;i<150;i++){const px=R(0,1024),py=R(70,440),r=R(10,48);x.fillStyle=['#2a5c2e','#386b34','#6e5e36','#8c7a50'][i%4];for(let k=0;k<6;k++){x.beginPath();x.ellipse(px+R(-r,r),py+R(-r*.6,r*.6),R(r*.4,r),R(r*.3,r*.7),R(0,3),0,6.3);x.fill()}}x.fillStyle='#dfe8ee';x.fillRect(0,0,1024,24);x.fillRect(0,488,1024,24)});
+ const cld=cv(1024,512,x=>{for(let i=0;i<120;i++){x.shadowColor='#fff';x.shadowBlur=24;x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.ellipse(R(0,1024),R(40,470),R(20,80),R(6,22),0,0,6.3);x.fill()}});
+ const e=new THREE.Group();e.position.x=7;g.add(e);
+ const earth=add(e,new THREE.SphereGeometry(8,64,48),new THREE.MeshStandardMaterial({map:col,bumpMap:col,bumpScale:1.5,roughness:.8}));
+ const cloud=add(e,new THREE.SphereGeometry(8.12,48,36),new THREE.MeshStandardMaterial({map:cld,transparent:true,opacity:.8,depthWrite:false}));
+ add(e,new THREE.SphereGeometry(9.5,48,36),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false,vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 n;void main(){float i=pow(max(.0,.72-dot(n,vec3(0,0,1))),3.);gl_FragColor=vec4(.3,.55,1.,1.)*i*1.7;}'}));
+ const orb=new THREE.Group();orb.rotation.x=.5;e.add(orb);const ring=add(orb,new THREE.TorusGeometry(13,.015,6,120),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18}));ring.rotation.x=Math.PI/2;
+ const sat=new THREE.Group();add(sat,new THREE.BoxGeometry(.6,.6,1),M(0xc8c8c8,{metalness:.7}));for(const s of[-1,1])add(sat,new THREE.BoxGeometry(1.6,.05,.7),M(0x1a3a8a,{metalness:.6,roughness:.3}),s*1.2,0,0);add(sat,new THREE.SphereGeometry(.28,10,8),M(0xeeeeee),0,0,.7);orb.add(sat);
+ const moon=add(g,new THREE.SphereGeometry(1.2,32,24),new THREE.MeshStandardMaterial({color:0xa8a39a,roughness:1,bumpMap:cld,bumpScale:2}),0,6,-22);
+ T.push((t,dt)=>{earth.rotation.y+=dt*.05;cloud.rotation.y+=dt*.065;moon.position.x=7+Math.cos(t*.05)*30;moon.position.z=Math.sin(t*.05)*30;sat.position.set(Math.cos(t*.25)*13,0,Math.sin(t*.25)*13);sat.rotation.y=-t*.25})})(G[0]);
+// ---- 2 Океан
+CUR=1;(g=>{const H=terrain(g,-8,(c,x)=>c.set(x<0?0xb89a68:0x6e6652),1.4,0);
+ const sur=add(g,new THREE.PlaneGeometry(150,88),new THREE.MeshBasicMaterial({color:0x6cc0e0,transparent:true,opacity:.18,side:2}),0,12,-12);sur.rotation.x=Math.PI/2;
+ const coral=(x,z,dead,s)=>{const c=dead?0xb8b0a2:[0xe0587a,0xf0872e,0x9a45c4,0xe6c22e][rnd()*4|0],y=-8+H(x,z);for(let i=0,k=5+(rnd()*5|0);i<k;i++){const h=R(1.5,4)*s,a=R(0,6.28),tl=R(.1,.5),b=new THREE.Group();add(b,new THREE.CylinderGeometry(.14*s,.28*s,h,6),M(c),0,h/2,0);add(b,new THREE.SphereGeometry(.3*s,6,5),M(c),0,h,0);if(h>2.5){const br=add(b,new THREE.CylinderGeometry(.08*s,.14*s,h*.4,5),M(c),.3*s,h*.7,0);br.rotation.z=-.7;add(b,new THREE.SphereGeometry(.2*s,6,5),M(c),.55*s,h*.85,0)}b.rotation.set(Math.sin(a)*tl,0,Math.cos(a)*tl);b.position.set(x+R(-.7,.7),y,z+R(-.7,.7));g.add(b)}
+  if(!dead){add(g,new THREE.SphereGeometry(1.1*s,10,7,0,6.3,0,1.6),M(0xc85a78),x+1.5,y,z+1);for(let q=0;q<7;q++)add(g,new THREE.CylinderGeometry(.04,.03,.9*s,4),M(0xff9ac0),x-1.3+Math.cos(q)*.5,y+.4,z+Math.sin(q)*.5)}};
+ for(let i=0;i<40;i++)coral(R(-36,-4),R(-48,16),false,R(.8,1.6));for(let i=0;i<28;i++)coral(R(4,34),R(-48,16),true,R(.8,1.5));
+ const kelp=[];for(let i=0;i<24;i++){const x=R(-34,-6),z=R(-48,14),k=new THREE.Group();add(k,new THREE.CylinderGeometry(.07,.15,10,5),M(0x2f6a30),0,5,0);for(let q=0;q<4;q++){const l=add(k,new THREE.ConeGeometry(.4,2,4),M(0x3a8a3a),.3,2+q*2.2,0);l.rotation.z=-.5}k.position.set(x,-8+H(x,z),z);g.add(k);kelp.push([k,R(0,6)])}
+ const pm=new THREE.MeshStandardMaterial({color:0xeeeeee,transparent:true,opacity:.5,side:2,roughness:.4}),bag=[];
+ for(let i=0;i<34;i++){const b=add(g,new THREE.PlaneGeometry(1.2,1.6,3,3),pm,R(3,30),R(-6,9),R(-48,14));b.rotation.set(R(0,3),R(0,3),0);bag.push(b)}
+ for(let i=0;i<14;i++){const b=add(g,new THREE.CylinderGeometry(.22,.22,1.1,8),M(0xaadcf0,{transparent:true,opacity:.6}),R(3,28),R(-6.5,-4.5),R(-48,14));b.rotation.z=R(0,3);b.rotation.y=R(0,3);add(b,new THREE.CylinderGeometry(.1,.1,.2,6),M(0xdd3322),0,.65,0)}
+ for(let i=0;i<8;i++){const x=R(4,30),z=R(-45,10),n=add(g,new THREE.TorusGeometry(.5,.05,6,14),M(0x2a4f9a),x,-7.6+H(x,z),z);n.rotation.x=1.5}
+ rays(g,6,-25,25,-45,5,1,0x9fd8ff,22);motes(g,90,[-35,35,-8,12,-48,14],0xcfeeff,.5,.9,0,.6);
+ const fish=[],fg=new THREE.SphereGeometry(.3,8,6),fT=new THREE.ConeGeometry(.22,.4,4),fF=new THREE.ConeGeometry(.12,.35,3),eg=new THREE.SphereGeometry(.05,4,4);
+ for(let s=0;s<5;s++){const cx=R(-26,-4),cz=R(-40,0),cy=R(-3,5),c=[0xff7a1f,0xf5c030,0x2f93e8,0xe84560,0x4fcfb0][s];for(let i=0;i<14;i++){const f=new THREE.Group();add(f,fg,M(c)).scale.set(.6,.9,2);const tl=add(f,fT,M(c),0,0,-.65);tl.rotation.x=-Math.PI/2;add(f,fF,M(0xffffff),0,.3,.05);for(const sx of[-1,1])add(f,eg,M(0),sx*.14,.08,.5);g.add(f);fish.push([f,cx,cy,cz,R(3,7),R(.3,.6),R(0,6.28),tl])}}
+ const tur=new THREE.Group(),sh=add(tur,new THREE.SphereGeometry(1,16,10),M(0x587a3a));sh.scale.set(1.4,.5,1.8);for(let q=0;q<7;q++)add(tur,new THREE.BoxGeometry(.5,.12,.5),M(0x3f5a28),(q%3-1)*.5,.5,(q-3)*.3);add(tur,new THREE.SphereGeometry(.4,10,8),M(0x84a45c),0,0,2);for(const sx of[-1,1])add(tur,eg,M(0),sx*.25,.15,2.3);const fl=[];for(const s of[-1,1]){const f=new THREE.Group();add(f,new THREE.BoxGeometry(1.6,.1,.6),M(0x84a45c),s*.8,0,0);f.position.set(s*1.1,0,.8);tur.add(f);fl.push([f,s])}g.add(tur);
+ const mt=new THREE.Group();const ms=add(mt,new THREE.SphereGeometry(1,12,8),M(0x2a3a4a));ms.scale.set(1.4,.2,1.6);const mw=[];for(const s of[-1,1]){const w=new THREE.Group();add(w,new THREE.BoxGeometry(2.6,.08,1.5),M(0x2a3a4a),s*1.3,0,0);mt.add(w);mw.push([w,s])}add(mt,new THREE.ConeGeometry(.08,3,4),M(0x2a3a4a),0,0,-2.2).rotation.x=-Math.PI/2;mt.scale.setScalar(1.6);g.add(mt);
+ const jel=[];for(let i=0;i<7;i++){const j=new THREE.Group();add(j,new THREE.SphereGeometry(1,16,8,0,6.3,0,1.57),M(0xff8ad0,{transparent:true,opacity:.6,emissive:0xff4fa8,emissiveIntensity:.5,flatShading:false}));for(let k=0;k<12;k++)add(j,new THREE.CylinderGeometry(.03,.02,2.5,4),M(0xffb0e0),Math.cos(k)*.65,-1.2,Math.sin(k)*.65);j.position.set(R(-12,12),R(-2,8),R(-40,0));g.add(j);jel.push([j,R(0,6)])}
+ lab(g,'Живой риф',-14,4,-12);lab(g,'Погибший риф',16,0,-12);lab(g,'Пластиковые отходы',16,8,-30);
+ T.push(t=>{fish.forEach(([f,cx,cy,cz,r,sp,ph,tl])=>{const a=t*sp+ph;f.position.set(cx+Math.cos(a)*r,cy+Math.sin(a*1.7)*1.2,cz+Math.sin(a)*r);f.rotation.y=Math.atan2(-Math.sin(a),Math.cos(a));tl.position.x=Math.sin(t*12+ph)*.1});
+  let a=t*.18;tur.position.set(Math.cos(a)*9,-1+Math.sin(t*.6),-22+Math.sin(a)*14);tur.rotation.y=Math.atan2(-Math.sin(a),Math.cos(a));fl.forEach(([f,s])=>f.rotation.z=s*Math.sin(t*2)*.4);
+  a=t*.1+2;mt.position.set(Math.cos(a)*16,3+Math.sin(t*.5)*1.5,-22+Math.sin(a)*14);mt.rotation.y=Math.atan2(-Math.sin(a),Math.cos(a));mw.forEach(([w,s])=>w.rotation.z=s*Math.sin(t*1.6)*.3);
+  kelp.forEach(([k,p])=>k.rotation.z=Math.sin(t*.8+p)*.1);jel.forEach(([j,p])=>{j.position.y+=Math.sin(t+p)*.004;j.scale.y=1+Math.sin(t*2+p)*.15});bag.forEach((b,i)=>{b.rotation.y+=.004;b.position.y+=Math.sin(t+i)*.003})})})(G[1]);
+// ---- 3 Леса
+CUR=2;(g=>{const dirt=C(0x5a4430),ash=C(0x3a3028);
+ const H=terrain(g,.03,(c,x,z)=>{const t=cl((x+3)/7);c.set(0x244a20).lerp(rnd()<.2?ash:dirt,t)},2.2,5);
+ for(let i=0;i<70;i++)tree(g,R(-48,-7),R(-52,18),R(1,1.9),[0x1d4a2a,0x275c30,0x163f24][i%3],H);
+ for(let i=0;i<30;i++)oak(g,R(-48,-8),R(-52,18),R(.9,1.5),[0x3a7a30,0x4a8a34,0x6a8a2a][i%3],H);
+ for(let i=0;i<60;i++){const x=R(-40,-6),z=R(-50,16);add(g,new THREE.ConeGeometry(.5,R(.8,1.5),5),M(0x2f6a30),x,H(x,z)+.5,z)}
+ for(let i=0;i<46;i++){const x=R(7,48),z=R(-52,18),s=R(.7,1.3),y=H(x,z);add(g,new THREE.CylinderGeometry(.55*s,.7*s,.7*s,8),M(0x5a3e24),x,y+.35*s,z);add(g,new THREE.CylinderGeometry(.5*s,.5*s,.04,8),M(0xb8925a),x,y+.72*s,z)}
+ for(let l=0;l<3;l++)for(let q=0;q<4-l;q++){const x=22+q*1.1+l*.55,lg=add(g,new THREE.CylinderGeometry(.5,.5,6,8),M(0x4e341e),x,H(x,-30)+.5+l*.95,-30);lg.rotation.x=1.57}
+ for(let i=0;i<5;i++){const x=R(9,30),z=R(-45,10);const l=add(g,new THREE.CylinderGeometry(.5,.5,6,8),M(0x4e341e),x,H(x,z)+.5,z);l.rotation.z=1.57;l.rotation.y=R(0,3)}
+ for(const [x,z] of[[14,-18],[27,-40]]){const f=new THREE.Group(),cs=[];for(let k=0;k<4;k++)cs.push(add(f,new THREE.ConeGeometry(.55-k*.08,1.9+k*.3,6),new THREE.MeshBasicMaterial({color:[0xff4a10,0xff7a1a,0xffa030,0xffd060][k],transparent:true,opacity:.85}),R(-.4,.4),.9,R(-.4,.4)));f.position.set(x,H(x,z),z);g.add(f);smoke(g,x,H(x,z)+2,z);T.push(t=>cs.forEach((c,i)=>c.scale.set(1+Math.sin(t*12+i)*.2,1+Math.sin(t*9+i*2)*.3,1)))}
+ rays(g,6,-16,-4,-45,5,12,0xffd890,30);birds(g,-18,16,-20,6,14);motes(g,70,[-40,-6,1,16,-50,14],0xfff0a0,.5,.12,.2,.8);motes(g,40,[-40,-6,0,18,-50,14],0xd98a2a,.6,-.6,.4,.9);motes(g,60,[7,45,1,20,-50,14],0x2a2420,.6,.3,.5,.6);
+ lab(g,'Живой лес',-20,13,-10);lab(g,'Вырубка',20,7,-10);lab(g,'Лесной пожар',14,6,-18)})(G[2]);
+// ---- 4 Животные
+CUR=3;(g=>{const H=terrain(g,.06,(c,x,z,h)=>c.set(0x9a6c36).lerp(C(0x6a7a30),cl(h*.15+.3)),4,7);
+ for(let i=0;i<8;i++){let x=R(-34,34);if(Math.abs(x)<9)x+=x<0?-10:10;const z=R(-50,5),t=new THREE.Group();add(t,new THREE.CylinderGeometry(.3,.5,5,6),M(0x3f2f1e),0,2.5,0);add(t,new THREE.CylinderGeometry(.2,.3,3,5),M(0x3f2f1e),1.2,5.5,0).rotation.z=-.5;for(let k=0;k<3;k++)add(t,new THREE.SphereGeometry(3.4-k*.5,9,5),M([0x5a7a2e,0x6a8a34,0x7a9a3a][k]),k*.8,5.8+k*.5,0).scale.y=.3;t.position.set(x,H(x,z),z);g.add(t)}
+ const wl=add(g,new THREE.CylinderGeometry(7,7,.1,24),M(0x2a7fa6,{roughness:.1,metalness:.3,flatShading:false}),22,H(22,-26)-.3,-26);for(let i=0;i<30;i++){const a=R(0,6.28),r=R(7,9);add(g,new THREE.CylinderGeometry(.03,.03,R(1,2),3),M(0x6a8a30),22+Math.cos(a)*r,H(22,-26)+.6,-26+Math.sin(a)*r)}
+ [[-5,-4,.3],[6,-12,2.6],[-8,-24,.6],[7,-34,3.6],[-4,-42,1]].forEach(([x,z,r])=>deer(g,x,z,r,H));giraffe(g,-14,-20,.5,H);giraffe(g,15,-8,2.4,H);giraffe(g,-20,-38,.2,H);
+ for(let i=0;i<14;i++){const x=R(-34,34),z=R(-50,10);add(g,new THREE.DodecahedronGeometry(R(.5,1.4),0),M(0x7a6a58),x,H(x,z)+.3,z)}
+ for(let i=0;i<70;i++){const x=R(-34,34),z=R(-50,12);add(g,new THREE.ConeGeometry(.5,R(.8,1.8),4),M(0xa8923f),x,H(x,z)+.6,z)}
+ clouds(g,10,40,0xffa860,.35,40);birds(g,0,14,-20,8,22);motes(g,80,[-40,40,.5,12,-50,14],0xe8b878,.7,.15,.9,.4);
+ lab(g,'Каждый вид — звено пищевой цепи',0,12,-18)})(G[3]);
+// ---- 5 Город
+CUR=4;(g=>{const gr=add(g,new THREE.PlaneGeometry(150,88),M(0x1c1c20,{roughness:.9}),0,.05,-12);gr.rotation.x=-Math.PI/2;
+ for(const s of[-1,1])add(g,new THREE.BoxGeometry(3,.3,88),M(0x3a3a3e),s*7,.15,-12);
+ for(let z=-54;z<20;z+=6){add(g,new THREE.BoxGeometry(.2,.02,2.5),new THREE.MeshBasicMaterial({color:0xcfc6b0}),0,.1,z);for(const x of[-2.8,2.8])add(g,new THREE.BoxGeometry(.15,.02,2.5),new THREE.MeshBasicMaterial({color:0x777777}),x,.1,z)}
+ for(let z=-54;z<20;z+=12)for(const s of[-1,1]){add(g,new THREE.CylinderGeometry(.08,.1,6,5),M(0x2a2a2a),s*6,3,z);add(g,new THREE.SphereGeometry(.28,8,6),new THREE.MeshBasicMaterial({color:0xffb85c}),s*6,6.1,z)}
+ const win=cv(128,128,x=>{x.fillStyle='#34393f';x.fillRect(0,0,128,128);for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=rnd()<.5?'#ffc474':'#14171c';x.fillRect(i*16+3,j*16+4,9,9)}});win.wrapS=win.wrapT=THREE.RepeatWrapping;
+ const bm=new THREE.MeshStandardMaterial({map:win,emissiveMap:win,emissive:0xffffff,emissiveIntensity:.5,roughness:.8});
+ for(let i=0;i<150;i++){const sg=rnd()<.5?-1:1,w=R(4,9),x=sg*(10+w/2+R(0,48)),z=R(-52,18),h=R(10,48)*(1-Math.abs(x)/120),d=R(4,9),geo=new THREE.BoxGeometry(w,h,d),uv=geo.attributes.uv;for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*w/5,uv.getY(k)*h/5);add(g,geo,bm,x,h/2,z);add(g,new THREE.BoxGeometry(w*.4,1.2,d*.4),M(0x555555),x+R(-1,1),h+.6,z);if(h>24)add(g,new THREE.CylinderGeometry(.06,.1,6,4),M(0x888888),x,h+3,z)}
+ add(g,new THREE.BoxGeometry(16,7,11),M(0x4a3a32),-34,3.5,-40);add(g,new THREE.BoxGeometry(12,3,8),M(0x5a4a40),-34,8.5,-40);
+ for(const [x,z] of[[-28,-46],[-34,-46],[-40,-46]]){add(g,new THREE.CylinderGeometry(1.3,1.9,22,12),M(0x7a7470),x,11,z);add(g,new THREE.CylinderGeometry(1.35,1.35,2.6,12),M(0xa0381f),x,20,z);smoke(g,x,22,z)}
+ for(let z=-48;z<18;z+=9)oak(g,8.7,z,.55,0x3f8a3a,()=>0);
+ const fl=add(g,new THREE.PlaneGeometry(150,88),new THREE.MeshBasicMaterial({color:0xd0702a,transparent:true,opacity:.1,side:2,depthWrite:false}),0,36,-12);fl.rotation.x=Math.PI/2;
+ const sm=[];for(let i=0;i<20;i++){const c=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:0x6a4a38,transparent:true,opacity:.28,depthWrite:false}));c.scale.set(R(30,50),R(8,14),1);c.position.set(R(-50,40),R(32,40),R(-55,5));g.add(c);sm.push(c)}
+ const NH=60,hp=new Float32Array(NH*3),hv=[],hg=new THREE.BufferGeometry();for(let i=0;i<NH;i++){hp.set([R(-40,40),R(0,34),R(-50,10)],i*3);hv.push(R(4,7))}hg.setAttribute('position',new THREE.BufferAttribute(hp,3));g.add(new THREE.Points(hg,new THREE.PointsMaterial({map:dot,size:1.6,color:0xff7a2a,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending})));
+ const NS=50,spp=new Float32Array(NS*3),sg2=new THREE.BufferGeometry();for(let i=0;i<NS;i++)spp.set([R(-40,40),R(0,70),R(-50,10)],i*3);sg2.setAttribute('position',new THREE.BufferAttribute(spp,3));g.add(new THREE.Points(sg2,new THREE.PointsMaterial({map:dot,size:1.8,color:0xffe070,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending})));
+ const cars=[],lanes=[[-4.2,1,0],[-1.4,-1,0],[1.4,1,1],[4.2,-1,1]],cc=[0xc03020,0x2a5ab0,0xd8d8d8,0x202020,0xe0a020,0x6a6a72];
+ lanes.forEach(([x,d,ev],li)=>{for(let i=0;i<6;i++){const c=car(cc[(i+li)%6],ev);c.position.set(x,0,R(-60,20));c.rotation.y=d<0?Math.PI:0;g.add(c);cars.push({c,d,ev,v:R(9,13)})}});
+ for(const [x,d] of[[1.4,1],[4.2,-1]]){const b=new THREE.Group();add(b,new THREE.BoxGeometry(2.3,2.4,9),M(0x2fa86a,{roughness:.4}),0,1.7,0);add(b,new THREE.BoxGeometry(2.32,.8,8.4),M(0x0a1016,{metalness:.8}),0,2.2,0);for(const sx of[-1,1])for(const z of[-3,3]){const w=add(b,cg.w,M(0x111111),sx*1.05,.4,z);add(w,cg.h,M(0xb8b8b8),0,0,0)}b.position.set(x,0,R(-40,0));b.rotation.y=d<0?Math.PI:0;g.add(b);cars.push({c:b,d,ev:1,v:7,bus:1})}
+ const NP=320,ep=new Float32Array(NP*3).fill(-999),ev_=new Float32Array(NP*3),el=new Float32Array(NP).fill(1),eg2=new THREE.BufferGeometry();let ei=0;eg2.setAttribute('position',new THREE.BufferAttribute(ep,3));const ept=new THREE.Points(eg2,new THREE.PointsMaterial({map:dot,size:2.8,color:0x8a7a6a,transparent:true,opacity:.55,depthWrite:false}));ept.frustumCulled=false;g.add(ept);
+ lab(g,'Выхлопные газы',-5,7,-6);lab(g,'Слой смога',-12,37,-22);lab(g,'Тепло задерживается у поверхности',-10,26,-34);lab(g,'Электромобили — без выхлопа',9,9,-10);lab(g,'Общественный транспорт',9,5,-22);lab(g,'Промышленные выбросы',-30,25,-36);
+ T.push((t,dt)=>{cars.forEach(o=>{const c=o.c;c.position.z+=o.d*o.v*dt;if(c.position.z>26)c.position.z=-60;if(c.position.z<-60)c.position.z=26;if(c.userData.wh)c.userData.wh.forEach(w=>w.rotation.x+=o.v*dt/.34);
+   if(!o.ev&&rnd()<dt*12){const i=ei++%NP;ep[i*3]=c.position.x+.55*o.d;ep[i*3+1]=.3;ep[i*3+2]=c.position.z-2.1*o.d;ev_[i*3]=R(-.3,.3);ev_[i*3+1]=R(2,3.2);ev_[i*3+2]=R(-.3,.3);el[i]=0}});
+  for(let i=0;i<NP;i++)if(el[i]<1){ep[i*3]+=ev_[i*3]*dt;ep[i*3+1]+=ev_[i*3+1]*dt;ep[i*3+2]+=ev_[i*3+2]*dt;ev_[i*3]+=dt*.5;el[i]+=dt/10;if(el[i]>=1)ep[i*3+1]=-999}
+  eg2.attributes.position.needsUpdate=true;
+  for(let i=0;i<NH;i++){hp[i*3+1]+=hv[i]*dt;if(hp[i*3+1]>34){hp[i*3+1]=34;hv[i]=-R(3,6)}if(hp[i*3+1]<0){hp[i*3+1]=0;hv[i]=R(4,7)}}hg.attributes.position.needsUpdate=true;
+  for(let i=0;i<NS;i++){spp[i*3+1]-=9*dt;if(spp[i*3+1]<0)spp[i*3+1]=70;}sg2.attributes.position.needsUpdate=true;sm.forEach(c=>{c.position.x+=dt*.5;if(c.position.x>60)c.position.x=-60})})})(G[4]);
+// ---- 6 Решения
+CUR=5;(g=>{const H=terrain(g,.09,(c,x,z,h)=>c.set(0x4a8434).lerp(C(0x7aa040),cl(h*.2+.2)),3,8);
+ const tp=[];for(let i=0;i<6;i++){const x=-48+(i%2)*12+R(-2,2),z=-10-Math.floor(i/2)*16;turbine(g,x,z,R(1.4,1.9),H);tp.push([x,z])}
+ for(let i=0;i<5;i++)for(let j=0;j<7;j++){const x=12+j*3.4,z=-8-i*3,y=H(x,z),p=add(g,new THREE.BoxGeometry(3,.12,1.8),M(0x16306a,{roughness:.25,metalness:.6}),x,y+1.2,z);p.rotation.x=-.5;add(g,new THREE.BoxGeometry(3.1,.08,.1),M(0xcccccc),x,y+1.3,z-.8).rotation.x=-.5;add(g,new THREE.BoxGeometry(.1,1.2,.1),M(0x9a9a9a),x,y+.6,z+.4)}
+ const sap=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++){const x=-12-c*2.4+R(-.5,.5),z=-2-r*6+R(-1,1);if(c%2)tree(g,x,z,R(.5,.8),0x2a6e34,H);else oak(g,x,z,R(.35,.55),0x3a8a38,H)}
+ for(let i=0;i<4;i++){const x=14+i*5.5,z=-30,y=H(x,z),h=new THREE.Group();add(h,new THREE.BoxGeometry(3.4,2.4,3),M(0xe8e0d0),0,1.2,0);const rf=add(h,new THREE.ConeGeometry(2.8,1.6,4),M(0x7a3a28),0,3.2,0);rf.rotation.y=Math.PI/4;add(h,new THREE.BoxGeometry(1.8,.08,1.2),M(0x16306a,{metalness:.6,roughness:.2}),0,3.1,1.1).rotation.x=-.6;add(h,new THREE.BoxGeometry(.7,1.3,.1),M(0x5a3a22),0,.65,1.52);h.position.set(x,y,z);g.add(h)}
+ [[0x2a6ab0,10],[0xe0b020,12.3],[0x2f9a4a,14.6]].forEach(([c,x])=>{const b=add(g,new THREE.BoxGeometry(1.5,2,1.3),M(c),x,H(x,4)+1,4);add(g,new THREE.BoxGeometry(1.6,.2,1.4),M(c),x,H(x,4)+2.1,4)});
+ const lk=add(g,new THREE.PlaneGeometry(20,14),M(0x2a7fa6,{roughness:.1,metalness:.3,flatShading:false}),36,-.3,-48);lk.rotation.x=-Math.PI/2;
+ const rc=new THREE.Group();for(let k=0;k<3;k++){const a=new THREE.Group(),m=M(0x44d17a,{emissive:0x2ac060,emissiveIntensity:.6});add(a,new THREE.TorusGeometry(2.4,.2,8,24,1.8),m);const h=add(a,new THREE.ConeGeometry(.5,.9,8),m,2.4*Math.cos(1.8),2.4*Math.sin(1.8),0);h.rotation.z=1.8+Math.PI/2;a.rotation.z=k*2.094;rc.add(a)}rc.position.set(9,10,-20);g.add(rc);
+ const paths=[new THREE.CatmullRomCurve3([V(tp[0][0],13,tp[0][1]),V(-14,11,-20),V(16,6,-28)]),new THREE.CatmullRomCurve3([V(22,3,-14),V(22,4,-22),V(20,3,-29)])],NE=70,epp=new Float32Array(NE*3),eg3=new THREE.BufferGeometry();eg3.setAttribute('position',new THREE.BufferAttribute(epp,3));g.add(new THREE.Points(eg3,new THREE.PointsMaterial({map:dot,size:1.1,color:0xffe070,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending})));
+ clouds(g,12,38,0xffffff,.3,40);lab(g,'Энергия ветра и солнца — в дома',-4,15,-24);lab(g,'Раздельный сбор отходов',12,5,6,.8);lab(g,'Восстановленный лес',-18,10,-14);
+ T.push((t,dt)=>{rc.rotation.z-=dt*.6;rc.rotation.y=Math.sin(t*.4)*.4;for(let i=0;i<NE;i++){const p=paths[i%2].getPoint(((t*.12+i/NE)%1));epp.set([p.x,p.y,p.z],i*3)}eg3.attributes.position.needsUpdate=true})})(G[5]);
+// ---- 7 Будущее
+CUR=6;(g=>{const H=terrain(g,.12,(c,x,z,h)=>c.set(0x468f33).lerp(C(0x9a8a50),cl(-h*.5-.2)),3.5,10,true);
+ const w=add(g,new THREE.PlaneGeometry(26,88),M(0x2f86a8,{roughness:.08,metalness:.4,flatShading:false,transparent:true,opacity:.92}),0,-.9,-12);w.rotation.x=-Math.PI/2;
+ for(let i=0;i<70;i++){const sg=rnd()<.5?-1:1,x=sg*R(15,58);tree(g,x,R(-52,18),R(.9,2),[0x2a7a38,0x3a9444,0x1f6430][i%3],H)}
+ for(let i=0;i<50;i++){const sg=rnd()<.5?-1:1,x=sg*R(14,58);oak(g,x,R(-52,18),R(.9,1.6),[0x3a9a38,0x58a83a,0x2f8a3a][i%3],H)}
+ for(let i=0;i<4;i++)turbine(g,-44+i*6,-46,1.8,H);for(let i=0;i<3;i++)turbine(g,34+i*7,-44-i*2,1.7,H);
+ for(let i=0;i<5;i++){const x=(i<3?-1:1)*(21+(i%3)*8),z=-14-i*7,h=R(14,24),b=new THREE.Group();add(b,new THREE.CylinderGeometry(2,2.4,h,12),M(0xcfe6e6,{roughness:.15,metalness:.3,flatShading:false}),0,h/2,0);for(let k=1;k<h/4;k++){add(b,new THREE.CylinderGeometry(3.2,3.2,.4,12),M(0x3a8a36),0,k*4,0);for(let q=0;q<6;q++)add(b,new THREE.SphereGeometry(.45,5,4),M(0x2f7a30),Math.cos(q)*3.1,k*4+.4,Math.sin(q)*3.1)}add(b,new THREE.CylinderGeometry(1.4,1.8,.6,12),M(0x16306a,{metalness:.6}),0,h+.3,0);b.position.set(x,H(x,z),z);g.add(b)}
+ add(g,new THREE.BoxGeometry(44,.6,4),M(0xbfc4c8),0,3.2,-30);for(const x of[-14,14])add(g,new THREE.BoxGeometry(1.4,7,3),M(0xbfc4c8),x,0,-30);
+ const tr=new THREE.Group();for(let k=0;k<4;k++){add(tr,new THREE.BoxGeometry(5.6,1.9,2.6),M(0xf0f4f4,{roughness:.2}),k*6,1,0);add(tr,new THREE.BoxGeometry(5.62,.5,2.62),M(0x2f8a6a),k*6,1,0)}tr.position.set(-40,4.1,-30);g.add(tr);
+ const bt=[];for(let i=0;i<3;i++){const b=new THREE.Group();add(b,new THREE.BoxGeometry(1.4,.5,4),M(0xf0f0f0),0,.3,0);add(b,new THREE.CylinderGeometry(.05,.05,4,4),M(0x888888),0,2.3,0);const sl=add(b,new THREE.ConeGeometry(1.6,3.6,3),M(0xffffff,{side:2}),0,2.3,0);sl.scale.z=.1;b.position.set(R(-4,4),-.7,-10-i*12);g.add(b);bt.push([b,R(0,6)])}
+ const fl=[0xf5f5f5,0xe8607f,0xf0c030,0xa04ac8];for(let i=0;i<150;i++){const sg=rnd()<.5?-1:1,x=sg*R(14,40),z=R(-52,14);add(g,new THREE.SphereGeometry(.14,5,4),M(fl[i%4]),x,H(x,z)+.2,z)}
+ rays(g,5,-30,30,-40,0,16,0xffd890,34);birds(g,0,16,-25,10,24);birds(g,-10,22,-45,6,16);clouds(g,12,40,0xfff0e0,.32,40);motes(g,60,[-40,40,.5,14,-50,14],0xffffff,.5,.25,.3,.6);
+ lab(g,'Электропоезд — без выбросов',0,9,-26);lab(g,'Чистая река',0,3,-8);
+ T.push((t,dt)=>{tr.position.x+=dt*9;if(tr.position.x>30)tr.position.x=-60;bt.forEach(([b,p])=>{b.position.y=-.7+Math.sin(t+p)*.08;b.rotation.z=Math.sin(t*.8+p)*.04;b.position.z-=dt*.4;if(b.position.z<-50)b.position.z=10})})})(G[6]);
+// звёзды, небо, солнце
+const sp=new Float32Array(6000);for(let i=0;i<2000;i++){const a=R(0,6.28),b=Math.acos(R(-1,1));sp.set([Math.sin(b)*Math.cos(a)*400,Math.cos(b)*400,Math.sin(b)*Math.sin(a)*400],i*3)}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:1.4,sizeAttenuation:false,color:0xffffff,transparent:true,fog:false,depthWrite:false}));scene.add(stars);
+const dome=new THREE.Mesh(new THREE.SphereGeometry(500,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new THREE.Color()},bot:{value:new THREE.Color()}},vertexShader:'varying float y;void main(){y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top;uniform vec3 bot;varying float y;void main(){float h=clamp(y/260.,0.,1.);gl_FragColor=vec4(mix(bot,top,pow(h,.7)),1.);}'}));dome.renderOrder=-10;dome.frustumCulled=false;scene.add(dome);
+const sunS=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false}));sunS.scale.setScalar(170);scene.add(sunS);
+// ---- камера и палитры
+const cams=[V(-5,1,34),V(2,2,19)],looks=[V(7,0,0),V(7,0,0)];
+const Y=[0,-2,3,2.5,20,6,7],LY=[0,-4,3,3,10,4,5],Y2=[0,-3,2,2,14,4,5],LY2=[0,-4,3,3,6,5,6],X0=[0,-4,0,0,-6,0,0],X1=[0,4,0,3,6,0,0];
+for(let i=1;i<7;i++){const z=-90*i;cams.push(V(X0[i],Y[i],z+22),V(X1[i],Y2[i],z-26));looks.push(V(0,LY[i],z-10),V(0,LY2[i],z-55))}
+const cp=new THREE.CatmullRomCurve3(cams,false,'catmullrom',.5),lp=new THREE.CatmullRomCurve3(looks,false,'catmullrom',.5);
+// [туман, верх неба, плотность, цвет солнца, сила солнца, полусфера, яркость диска солнца]
+const PAL=[[0x010206,0x010206,0,0xfff0d8,2.2,.12,0],[0x0a3a50,0x041a28,.026,0x9fd4f5,1.1,.5,0],[0x2a3a22,0x121c18,.015,0xffbf80,1.5,.55,.5],[0xa8683a,0x3a2a3c,.008,0xff9a55,1.7,.6,.9],[0x5c4a44,0x1e1a20,.015,0xff8a4a,1.1,.5,.35],[0xa8a89c,0x3a5a78,.007,0xffc080,1.9,.7,.7],[0xe8b98a,0x4a86aa,.0045,0xffd9a0,2.1,.8,.9]].map(p=>({f:C(p[0]),t:C(p[1]),d:p[2],sc:C(p[3]),si:p[4],hi:p[5],sa:p[6]}));
+const S={p:0};let target=0,started=false,mx=0,my=0,cur=-1,muted=false;
+addEventListener('wheel',e=>{if(!started)return;let d=e.deltaMode?e.deltaY*33:e.deltaY;d=cl(d,-150,150)*(INVERT?1:-1);target=cl(target+d/4200);gsap.to(S,{p:target,duration:1.9,ease:'power2.out',overwrite:true})},{passive:true});
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+const au=files.map(f=>{const a=new Audio('audio/'+f+'.mp3');a.preload='auto';return a});
+function playCh(i){au.forEach((a,k)=>{if(k!==i&&!a.paused)gsap.to(a,{volume:0,duration:1,onComplete:()=>a.pause()})});const a=au[i];if(muted)return;a.currentTime=0;a.volume=0;a.play().then(()=>gsap.to(a,{volume:1,duration:1.2})).catch(()=>{})}
+document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent='ЗВУК: '+(muted?'ВЫКЛ':'ВКЛ');au.forEach(a=>a.muted=muted)};
+const intro=document.getElementById('intro'),hint=document.getElementById('hint'),bar=document.getElementById('bar');
+document.getElementById('go').onclick=()=>{started=true;gsap.to(intro,{opacity:0,duration:1.4,onComplete:()=>intro.style.display='none'});cur=-1};
+const clk=new THREE.Clock();let tm=0;const sd=V(35,26,-100).normalize();
+function frame(){requestAnimationFrame(frame);const dt=Math.min(clk.getDelta(),.05);tm+=dt;
+ const u=S.p,f=Math.min(u*6.5,6),a=Math.min(6,Math.floor(f)),b=Math.min(6,a+1),k=cl((f-a-.5)/.5),k2=k*k*(3-2*k),A=PAL[a],B=PAL[b],L=(x,y)=>x+(y-x)*k2;
+ scene.background.copy(A.f).lerp(B.f,k2);scene.fog.color.copy(scene.background);const tr=Math.sin(k2*Math.PI);scene.fog.density=L(A.d,B.d)*(1+4*tr)+.03*tr;
+ dome.material.uniforms.top.value.copy(A.t).lerp(B.t,k2);dome.material.uniforms.bot.value.copy(scene.background);
+ sun.color.copy(A.sc).lerp(B.sc,k2);sun.intensity=L(A.si,B.si);hemi.intensity=L(A.hi,B.hi);hemi.color.copy(scene.background).lerp(dome.material.uniforms.top.value,.5).lerp(sun.color,.25);
+ sunS.material.color.copy(sun.color);sunS.material.opacity=L(A.sa,B.sa)*(1-.9*Math.sin(k2*Math.PI));
+ stars.material.opacity=cl(1-f*2.5);stars.visible=stars.material.opacity>0;
+ cam.position.copy(cp.getPoint(u));const lk=lp.getPoint(u);cam.position.x+=mx*1.6+Math.sin(tm*.3)*.4;cam.position.y+=-my*.9+Math.sin(tm*.4)*.2;cam.lookAt(lk);cam.rotation.z+=Math.sin(tm*.25)*.01;
+ sun.position.set(cam.position.x+30,cam.position.y+35,cam.position.z+10);sun.target.position.copy(lk);sun.target.updateMatrixWorld();stars.position.copy(cam.position);dome.position.copy(cam.position);sunS.position.copy(cam.position).addScaledVector(sd,450);
+ G.forEach((g,i)=>{const v=i===a||(i===b&&f>a+.5);g.visible=v;if(v&&T.l[i])T.l[i].forEach(fn=>fn(tm,dt))});
+ for(let i=0;i<7;i++){let o=cl(1-(Math.abs(f-(i+.2))-.22)/.15);if(i==0)o*=started?1:0;const el=document.getElementById('p'+i);el.style.opacity=o;el.style.transform=`translateY(${(1-o)*18}px)`;el.classList.toggle('on',o>.5)}
+ hint.style.opacity=started?(u<.02?.6:0):0;bar.style.width=(u*100)+'%';
+ if(started){const c=Math.min(6,Math.floor(f+.3));if(c!==cur){cur=c;playCh(c)}}
+ renderer.render(scene,cam)}
+frame();
+</script></body></html>
